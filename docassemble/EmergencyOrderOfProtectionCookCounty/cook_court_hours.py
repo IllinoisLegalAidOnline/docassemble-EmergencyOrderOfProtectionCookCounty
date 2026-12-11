@@ -2,35 +2,19 @@ from docassemble.base.util import format_date
 
 def ah_open(test_time):
 
-  if test_time.dow <= 5: #weekdays
-    if test_time.hour < 3 and test_time.dow != 1:
-      next_ah_open = test_time.minus(days=1)
-      next_ah_open = next_ah_open.replace(hour=21)
-      next_ah_open = next_ah_open.replace(minute=0)
-    else:
-      next_ah_open = test_time
-      next_ah_open = next_ah_open.replace(hour=21)
-      next_ah_open = next_ah_open.replace(minute=0)
+  next_ah_open = test_time
+  next_ah_open = next_ah_open.replace(minute=0)
+  if test_time.dow <= 5: #weekdays court opens at 6pm/4pm clerk
+    next_ah_open = next_ah_open.replace(hour=16)
   else: #sat or sun
-    if test_time.hour > 17: # after 6pm
-      if test_time.dow == 6: # sat - next is sun at 1pm
-        next_ah_open = test_time
-        next_ah_open = next_ah_open.plus(days=1)
-        next_ah_open = next_ah_open.replace(hour=13)
-        next_ah_open = next_ah_open.replace(minute=0)
-      else: # sun - next is mon at 9pm
-        next_ah_open = test_time.plus(days=1)
-        next_ah_open = next_ah_open.replace(hour=21)
-        next_ah_open = next_ah_open.replace(minute=0)
-    else: # before 6pm
-      if test_time.dow == 6 and test_time.hour < 3: # sat - next is fri 9pm
-        next_ah_open = test_time.minus(days=1)
-        next_ah_open = next_ah_open.replace(hour=21)
-        next_ah_open = next_ah_open.replace(minute=0)
-      else:
-        next_ah_open = test_time
-        next_ah_open = next_ah_open.replace(hour=13)
-        next_ah_open = next_ah_open.replace(minute=0)
+    if test_time.hour > 18: # after 6pm - next day
+      next_ah_open = next_ah_open.plus(days=1)
+      if test_time.dow == 6: # sat - next is sun at 1pm/11am clerk
+        next_ah_open = next_ah_open.replace(hour=11)
+      else: # sun - next is mon at 6pm/4pm clerk
+        next_ah_open = next_ah_open.replace(hour=16)
+    else: # before 6pm - court still open same day at 1pm/11am clerk
+      next_ah_open = next_ah_open.replace(hour=11)
   court_holidays = load_court_holidays()
   for holiday in court_holidays:
     if str(next_ah_open.format_date('MM/dd/yyyy')) == holiday:
