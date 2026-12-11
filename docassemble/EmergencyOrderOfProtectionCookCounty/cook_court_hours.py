@@ -2,6 +2,7 @@ from docassemble.base.util import format_date
 
 def ah_open(test_time):
 
+  # open time starts 2 hours before court to reflect 2 hours of email to clerk availability
   next_ah_open = test_time
   next_ah_open = next_ah_open.replace(minute=0)
   if test_time.dow <= 5: #weekdays court opens at 6pm/4pm clerk
@@ -39,11 +40,11 @@ def load_court_holidays():
   return holiday_list
 
 def ah_close(next_ah_open):
-  
+  # closing time shifted by 2 hours since filing is available 2 hours before court opens
   if next_ah_open.dow < 6:
-    return next_ah_open.plus(hours=6)
+    return next_ah_open.plus(hours=8)
   else:
-    return next_ah_open.plus(hours=5)        
+    return next_ah_open.plus(hours=7)        
 
 def reg_open(test_time):
   if test_time.dow > 5 or (test_time.dow == 5 and ( test_time.hour > 16 or (test_time.hour == 16 and test_time.minute >= 30))): #weekend or friday after 4:30p office closed
