@@ -110,9 +110,12 @@ mandatory: True
 code: |
   nav.set_section('section_intro')
   sees_nav_bar
-  
+
+  ## testing
   #time_check
   #test_screen
+  #confirm_email_send_now
+  ## testing
   
   snapshot_start
   instructions
@@ -437,12 +440,12 @@ code: |
 ---
 reconsider: True
 code: |
-  if current_datetime() > new_ah_open.minus(hours=1) and current_datetime() < new_ah_close:
+  if current_datetime() >= new_ah_open and current_datetime() < new_ah_close:
     filing_available = True
   else:
     filing_available = False  
 ---
-# testing only
+## testing only
 #id: get time
 #question: |
 #  When do you want to test AH availability?
@@ -450,31 +453,35 @@ code: |
 #  - Date and time: time_check
 #    datatype: datetime
 #---
+## testing only
 #id: test screen
 #continue button field: test_screen
 #question: |
 #  Test screen
 #subquestion: |
-#  Current time: ${ format_datetime(current_datetime(), format='EEEE, MMMM d, yyyy, h:mm a') }
-#  [NEWLINE]
-#  AH open: ${ format_datetime(new_ah_open, format='EEEE, MMMM d, yyyy, h:mm a') }
-#  [NEWLINE]
-#  AH closed: ${ format_datetime(new_ah_close, format='EEEE, MMMM d, yyyy, h:mm a') }
-#  [NEWLINE]
-#  OK to email to clerk? ${ filing_available }
-#
+#  New schedule (6P-12A weekdays, 1-6P weekends) - OK to email 2 hours before[NEWLINE]
 #  TEST time: ${ format_datetime(time_check, format='EEEE, MMMM d, yyyy, h:mm a') }
 #  [NEWLINE]
-#  TEST AH open: ${ format_datetime(test_ah_open, format='EEEE, MMMM d, yyyy, h:mm a') }
+#  TEST AH open: ${ format_datetime(test_ah_open.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a') }
 #  [NEWLINE]
 #  TEST AH closed: ${ format_datetime(test_ah_close, format='EEEE, MMMM d, yyyy, h:mm a') }
 #  [NEWLINE]
 #  TEST OK to email to clerk? ${ test_filing_available }
+#  
+## removed for testing
+##  Current schedule (9P-3A weekdays, 1-6P weekends) - OK to email 1 hour before[NEWLINE]
+##  Current time: ${ format_datetime(current_datetime(), format='EEEE, MMMM d, yyyy, h:mm a') }
+##  [NEWLINE]
+##  AH open: ${ format_datetime(new_ah_open.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a') }
+##  [NEWLINE]
+##  AH closed: ${ format_datetime(new_ah_close.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a') }
+##  [NEWLINE]
+##  OK to email to clerk? ${ filing_available }
 #---
-# testing only
+## testing only
 #reconsider: True
 #code: |
-#  if time_check > test_ah_open.minus(hours=1) and time_check < test_ah_close:
+#  if time_check >= test_ah_open and time_check < test_ah_close:
 #    test_filing_available = True
 #  else:
 #    test_filing_available = False  
@@ -502,7 +509,7 @@ subquestion: |
   
   <div class="alert alert-info ilao-info" role="alert">
     <h6 class="alert-heading">See a judge on evenings and weekends</h6>
-    <p>After-hours court is open Monday to Friday from 9PM to 3AM and on Saturday and Sunday from 1PM to 6PM. If you want to see a judge during those times, you can email your forms to the court clerk at the end of this program.<br><br><strong>You must send the email when After-hours court is open or in the hour before it opens</strong>.</p>
+    <p>After-hours court is open Monday to Friday from 6PM to 12AM midnight and on Saturday and Sunday from 1PM to 6PM. If you want to see a judge during those times, you can email your forms to the court clerk at the end of this program.<br><br><strong>You must send the email when After-hours court is open or in the two hours before it opens</strong>.</p>
   </div>
   
   #### Your safety is important
@@ -691,12 +698,12 @@ subquestion: |
   
   Cook County After-hours court clerks and judges are available **only**:
 
-  * Monday through Friday: 9:00 PM to 3:00 AM
+  * Monday through Friday: 6:00 PM to 12:00 AM
   * Saturday and Sunday: 1:00 PM to 6:00 PM
   
   **Note:** After-hours court is closed on [**Legal Court Holidays**](https://www.cookcountycourt.org/ABOUT-THE-COURT/Legal-Court-Holidays). 
   
-  If you want to schedule a remote hearing during these limited hours, you will have the option to email your forms at the end of this program. **You must send the email when After-hours court is open or in the hour before it opens**.
+  If you want to schedule a remote hearing during these limited hours, you will have the option to email your forms at the end of this program. **You must send the email when After-hours court is open or in the two hours before it opens**.
   
   You can also use this program to make your forms and bring them to one of the Cook County courthouses during regular business hours.
   
@@ -4691,7 +4698,7 @@ subquestion: |
   **${ format_datetime(new_ah_open, format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='EEEE, MMMM d, yyyy, h:mm a')}**
   % endif
   
-  If you send your forms at other times, the clerk may not see your forms. **You must send the email when After-hours court is open or in the hour before it opens.**
+  If you send your forms at other times, the clerk may not see your forms. **You must send the email when After-hours court is open or in the two hours before it opens.**
 
   **Note:** It may take up to an hour or longer after you email your forms before a judge is ready to see you. Court staff will provide you with the after-hours Zoom information when it is time for your hearing. If you are not available when they contact you, you will have to reschedule. Call the [**Illinois Domestic Violence Hotline**](https://the-network.org/get-help/) at <a href="tel:8778636338">**(877) 863-6338**</a> (877-TO END DV) to talk with an advocate.
 
@@ -4724,12 +4731,12 @@ subquestion: |
 
   Next available after-hours session:  
   % if new_ah_open.dow > 5:
-  **${ format_datetime(new_ah_open, format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='h:mm a')}**
+  **${ format_datetime(new_ah_open.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='h:mm a')}**
   % else:
-  **${ format_datetime(new_ah_open, format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='EEEE, MMMM d, yyyy, h:mm a')}**
+  **${ format_datetime(new_ah_open.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='EEEE, MMMM d, yyyy, h:mm a')}**
   % endif
 
-  If you send your forms at other times, the clerk may not see your forms. **You must send the email when After-hours court is open or in the hour before it opens.**
+  If you send your forms at other times, the clerk may not see your forms. **You must send the email when After-hours court is open or in the two hours before it opens.**
 
   **Note:** It may take up to an hour or longer before a judge is ready to see you.  If you are not available when they contact you, you will have to reschedule. Call the [**Illinois Domestic Violence Hotline**](https://the-network.org/get-help/) at <a href="tel:8778636338">**(877) 863-6338**</a> (877-TO END DV) to talk with an advocate.
 
@@ -4782,10 +4789,10 @@ code: |
   new_ah_open = ah_open(current_datetime())
   new_ah_close = ah_close(new_ah_open)
 
-  # testing only
+  ## testing only
   #test_ah_open = ah_open(time_check)
   #test_ah_close = ah_close(test_ah_open)  
-  # testing only
+  ## testing only
   
   new_reg_open = reg_open(current_datetime())
   new_reg_close = reg_close(new_reg_open)
@@ -4798,7 +4805,7 @@ question: |
 subquestion: |
   **Your forms were sent to the clerk.**
   
-  If you sent them during an after-hours court session or in the hour before, they will contact you to set up a court hearing with the judge. If you sent them outside of that time frame, you may need to follow up.
+  If you sent them during an after-hours court session or in the two hours before, they will contact you to set up a court hearing with the judge. If you sent them outside of that time frame, you may need to follow up.
 
   **Important:** Read the "Next steps" document for what to do next. 
 
