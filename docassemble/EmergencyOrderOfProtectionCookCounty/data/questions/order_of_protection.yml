@@ -4740,20 +4740,12 @@ subquestion: |
 
   **Note:** It may take up to an hour or longer before a judge is ready to see you.  If you are not available when they contact you, you will have to reschedule. Call the [**Illinois Domestic Violence Hotline**](https://the-network.org/get-help/) at <a href="tel:8778636338">**(877) 863-6338**</a> (877-TO END DV) to talk with an advocate.
 
-  You can also bring your forms to the courthouse and file during regular business hours.
+  You can also bring your forms to the courthouse and file during regular business hours, Monday through Friday from 8:30 AM to 4:30 PM.
 
-  Next available regular court:  
-  **${ format_datetime(new_reg_open, format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_reg_close, format='h:mm a')}**
+  Cook County courthouses are closed on Friday, December 25, 2026, and Friday, January 1, 2027.
 
   ${ collapse_template(cook_courthouse_location_help) }  
 
-  Court holidays in the next 3 days:  
-  % if upcoming_court_holidays(current_datetime()) == '':
-  None
-  % else:
-  **${ upcoming_court_holidays(current_datetime()) }**
-  % endif
-  
 fields:
   - "Send to after-hours clerk now?": confirm_email_send_now
     input type: radio
