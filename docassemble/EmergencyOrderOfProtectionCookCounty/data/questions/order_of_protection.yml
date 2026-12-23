@@ -110,9 +110,12 @@ mandatory: True
 code: |
   nav.set_section('section_intro')
   sees_nav_bar
-  
+
+  ## testing
   #time_check
   #test_screen
+  #confirm_email_send_now
+  ## testing
   
   snapshot_start
   instructions
@@ -442,7 +445,7 @@ code: |
   else:
     filing_available = False  
 ---
-# testing only
+## testing only
 #id: get time
 #question: |
 #  When do you want to test AH availability?
@@ -465,18 +468,17 @@ code: |
 #  [NEWLINE]
 #  TEST OK to email to clerk? ${ test_filing_available }
 #  
-# removed for testing
-#  Current schedule (9P-3A weekdays, 1-6P weekends) - OK to email 1 hour before[NEWLINE]
-#  Current time: ${ format_datetime(current_datetime(), format='EEEE, MMMM d, yyyy, h:mm a') }
-#  [NEWLINE]
-#  AH open: ${ format_datetime(new_ah_open.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a') }
-#  [NEWLINE]
-#  AH closed: ${ format_datetime(new_ah_close.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a') }
-#  [NEWLINE]
-#  OK to email to clerk? ${ filing_available }
-
----
-# testing only
+## removed for testing
+##  Current schedule (9P-3A weekdays, 1-6P weekends) - OK to email 1 hour before[NEWLINE]
+##  Current time: ${ format_datetime(current_datetime(), format='EEEE, MMMM d, yyyy, h:mm a') }
+##  [NEWLINE]
+##  AH open: ${ format_datetime(new_ah_open.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a') }
+##  [NEWLINE]
+##  AH closed: ${ format_datetime(new_ah_close.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a') }
+##  [NEWLINE]
+##  OK to email to clerk? ${ filing_available }
+#---
+## testing only
 #reconsider: True
 #code: |
 #  if time_check >= test_ah_open and time_check < test_ah_close:
@@ -4729,9 +4731,9 @@ subquestion: |
 
   Next available after-hours session:  
   % if new_ah_open.dow > 5:
-  **${ format_datetime(new_ah_open, format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='h:mm a')}**
+  **${ format_datetime(new_ah_open.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='h:mm a')}**
   % else:
-  **${ format_datetime(new_ah_open, format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='EEEE, MMMM d, yyyy, h:mm a')}**
+  **${ format_datetime(new_ah_open.plus(hours=2), format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='EEEE, MMMM d, yyyy, h:mm a')}**
   % endif
 
   If you send your forms at other times, the clerk may not see your forms. **You must send the email when After-hours court is open or in the two hours before it opens.**
@@ -4795,10 +4797,10 @@ code: |
   new_ah_open = ah_open(current_datetime())
   new_ah_close = ah_close(new_ah_open)
 
-  # testing only
+  ## testing only
   #test_ah_open = ah_open(time_check)
   #test_ah_close = ah_close(test_ah_open)  
-  # testing only
+  ## testing only
   
   new_reg_open = reg_open(current_datetime())
   new_reg_close = reg_close(new_reg_open)
